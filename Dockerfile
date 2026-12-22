@@ -12,7 +12,8 @@ RUN apt-get update \
 
 # pip is only needed to build the image; removing it also removes the libraries it vendors
 # (urllib3, msgpack, setuptools), which nothing here uses.
-RUN pip install --no-cache-dir weasyprint==70.0 \
+COPY tools/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt \
  && python3 -m pip uninstall -y pip
 
 ENV HOME=/tmp

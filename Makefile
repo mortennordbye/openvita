@@ -118,7 +118,7 @@ serve: $(STAMP)
 	@python3 tools/guard.py --install
 	@python3 tools/serve.py "$(C)" "$(VARIANT)" "$(APP)" $(PORT)
 
-image build/.image: Dockerfile
+image build/.image: Dockerfile tools/requirements.txt
 	@mkdir -p build
 	docker build -t $(IMAGE) .
 	@touch build/.image
