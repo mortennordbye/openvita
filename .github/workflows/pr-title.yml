@@ -1,10 +1,10 @@
 name: PR Title
 
 # Pull request titles become the squash commits, so they follow Conventional Commits.
-# pull_request_target is safe here only because nothing is checked out; never add a checkout
-# step to this workflow.
+# Not pull_request_target: GitHub blocks that event in public repositories, and then the
+# required check never reports.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
